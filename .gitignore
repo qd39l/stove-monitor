@@ -1,0 +1,23 @@
+.DS_Store
+Thumbs.db
+
+# Private firmware and build products never belong in this journal.
+*.ino
+*.c
+*.cc
+*.cpp
+*.h
+*.hpp
+*.bin
+*.elf
+*.map
+*.hex
+
+# Local secrets and configuration.
+.env
+.env.*
+config.local.h
+secrets.h
+captures/
+build/
+
