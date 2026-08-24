@@ -4,138 +4,110 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A personal project journal about building a small ESP32-CAM stove monitor.">
-    <meta name="theme-color" content="#f4efe4">
-    <title>Stove Monitor — Owen's project notebook</title>
+    <meta name="theme-color" content="#222222">
+    <title>Stove Monitor — Owen's project journal</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <header class="hero">
-      <nav aria-label="Primary navigation">
-        <a class="wordmark" href="#top">Stove Monitor</a>
-        <div class="nav-links">
-          <a href="#story">Story</a>
-          <a href="#journal">Journal</a>
-          <a href="#photos">Photos</a>
-          <a href="https://github.com/qd39l">Owen on GitHub</a>
-        </div>
+    <header class="cover">
+      <nav>
+        <a href="https://github.com/qd39l">← Owen's GitHub</a>
       </nav>
-
-      <div id="top" class="hero-copy">
-        <p class="eyebrow">A weekend hardware project</p>
-        <h1>Did I leave<br>the stove on?</h1>
-        <p class="lede">
-          I am building a tiny camera companion that can show me a fresh view
-          of the stove controls when that question follows me out the door.
-        </p>
-        <p class="status"><span aria-hidden="true"></span> Prototype in progress</p>
+      <div class="cover-text">
+        <h1>Stove Monitor</h1>
+        <p>Building a small ESP32-CAM companion for the question: “Did I leave the stove on?”</p>
       </div>
-
-      <aside class="note" aria-label="Project principle">
-        <p class="note-number">01</p>
-        <p>When the camera cannot be trusted, the answer is <strong>UNKNOWN</strong>—never a reassuring guess.</p>
-      </aside>
     </header>
 
     <main>
-      <section id="story" class="section story-grid">
-        <div>
-          <p class="section-label">The idea</p>
-          <h2>A simple question, answered with a fresh photo.</h2>
-        </div>
-        <div class="prose">
-          <p>
-            The first version is deliberately modest: an ESP32-CAM looks at
-            the stove's existing indicator and controls. From a private chat, I
-            can ask it to capture and send a new image.
-          </p>
-          <p>
-            Later, I want it to recognize the indicator conservatively and
-            warn me only after several consistent observations. The interesting
-            part is not making a confident demo; it is making uncertainty
-            visible when glare, darkness, a moved camera, or a network failure
-            makes the view unreliable.
-          </p>
-        </div>
-      </section>
+      <article>
+        <p class="meta">A personal project journal · 2026 · Work in progress</p>
 
-      <section class="principles" aria-labelledby="principles-title">
-        <p class="section-label">Ground rules</p>
-        <h2 id="principles-title">Small, private, and honest about uncertainty.</h2>
-        <div class="card-grid">
-          <article>
-            <p class="card-number">01</p>
-            <h3>Fresh evidence</h3>
-            <p>A request should return a newly captured image, not an old frame that happens to look reassuring.</p>
-          </article>
-          <article>
-            <p class="card-number">02</p>
-            <h3>Private by design</h3>
-            <p>The device makes outbound requests and responds only to the explicitly authorized private chat.</p>
-          </article>
-          <article>
-            <p class="card-number">03</p>
-            <h3>Unknown is useful</h3>
-            <p>Obstructed, stale, inconsistent, or failed observations should be reported as <strong>UNKNOWN</strong>.</p>
-          </article>
-        </div>
-      </section>
+        <h2>The idea</h2>
 
-      <section id="journal" class="section journal">
-        <div class="journal-heading">
-          <p class="section-label">Build journal</p>
-          <h2>Notes from the workbench</h2>
-        </div>
-        <ol class="timeline">
-          <li>
-            <time datetime="2026-07-19">July 19, 2026</time>
-            <div>
-              <h3>The camera sees</h3>
-              <p>The board, memory, and camera passed their first hardware checks. Repeated JPEG captures worked, and a real frame made the trip back over the bench connection.</p>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-08-21">August 21, 2026</time>
-            <div>
-              <h3>First photo from across the network</h3>
-              <p>The prototype connected, synchronized its clock, answered a private status request, and delivered a newly captured photo through Telegram.</p>
-            </div>
-          </li>
-          <li class="next">
-            <p class="time-label">On the bench now</p>
-            <div>
-              <h3>Make failure boring</h3>
-              <p>Next comes deliberate testing of outages, reboots, rejected requests, camera failures, and recovery—before automatic classification or alerts.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
+        <p>
+          This project started with a familiar question: did I leave the stove
+          on? I am building a small camera companion that can give me a fresh
+          view of the stove controls when I am away from the kitchen.
+        </p>
 
-      <section id="photos" class="photos">
-        <div>
-          <p class="section-label">Photo notebook</p>
-          <h2>The pictures will tell the rest of the story.</h2>
-        </div>
-        <div class="photo-placeholder" role="img" aria-label="Reserved space for a future, privacy-reviewed project photograph">
-          <span>Selected build photos coming soon</span>
-        </div>
-        <p class="caption">Only intentionally selected, privacy-reviewed photographs belong in this public journal.</p>
-      </section>
+        <p>
+          The first version is deliberately simple. An ESP32-CAM looks at the
+          stove's existing indicator and controls. From a private Telegram chat,
+          I can ask the device to capture and send a new photo.
+        </p>
 
-      <section class="warning" aria-labelledby="warning-title">
-        <p class="section-label">Important</p>
-        <h2 id="warning-title">This is not a safety system.</h2>
+        <blockquote>
+          When the camera cannot be trusted, the answer should be
+          <strong>UNKNOWN</strong>—never a reassuring guess.
+        </blockquote>
+
+        <!--
+          Add an inline photo like this after copying a privacy-reviewed image
+          into photos/:
+
+          <figure>
+            <img src="photos/example.jpg" alt="Describe what the photo shows">
+            <figcaption>A short caption for the photo.</figcaption>
+          </figure>
+        -->
+
+        <h2>First hardware test</h2>
+
+        <p>
+          On July 19, 2026, the board, memory, and OV2640 camera passed their
+          first hardware checks. Repeated JPEG captures worked, and a real frame
+          made the trip back over the bench connection. That was the first point
+          where the collection of parts started to feel like a camera.
+        </p>
+
+        <h2>A photo from across the network</h2>
+
+        <p>
+          On August 21, the prototype connected to Wi-Fi, synchronized its
+          clock, answered a private status request, and delivered a newly
+          captured image through Telegram. It now supports a small set of
+          private commands for requesting a photo, checking device health, and
+          showing help.
+        </p>
+
+        <p>
+          A photo request always tries to capture a new frame. If capture fails,
+          the device reports the failure instead of quietly substituting an old
+          image.
+        </p>
+
+        <h2>What comes next</h2>
+
+        <p>
+          Before trying to recognize whether the indicator is on, I want to make
+          the basic system boringly reliable. That means deliberately testing
+          Wi-Fi loss, reboots, rejected requests, camera failure, stale data,
+          and recovery.
+        </p>
+
+        <p>
+          After that, I will collect representative photos under different
+          lighting conditions and experiment with conservative indicator-light
+          detection. Automatic alerts will come only after the detector can
+          express uncertainty and require several consistent observations.
+        </p>
+
+        <hr>
+
+        <h2>This is not a safety system</h2>
+
         <p>
           A camera can be blocked. A network can fail. Software can be wrong.
           Stove Monitor is an informational experiment and must not replace
           direct inspection, approved smoke or heat alarms, or any other
           certified safety equipment.
         </p>
-      </section>
+      </article>
     </main>
 
     <footer>
       <p>Built and documented by <a href="https://github.com/qd39l">Owen Deng</a>.</p>
-      <p>A personal project notebook, 2026.</p>
     </footer>
   </body>
 </html>

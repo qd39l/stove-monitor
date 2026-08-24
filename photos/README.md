@@ -12,3 +12,6 @@ Before publishing a photo, check for:
 Prefer cropped, resized copies made specifically for this journal. Keep the
 original household captures in the private project only.
 
+Use `cover.jpg` for the title background. A wide landscape crop works best.
+Other images can use descriptive names and be inserted into `index.html` with
+a regular `<figure>`, `<img>`, and `<figcaption>` block.
