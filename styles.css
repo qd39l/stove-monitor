@@ -1,9 +1,12 @@
 :root {
-  --ink: #292929;
-  --muted: #6b6b6b;
-  --paper: #faf9f6;
-  --line: #dedbd4;
-  --link: #9b3927;
+  --ink: #292824;
+  --muted: #6f6b63;
+  --paper: #fffefa;
+  --canvas: #eeeae2;
+  --line: #ded8cc;
+  --accent: #a3442f;
+  --page-width: 1120px;
+  --reading-width: 720px;
 }
 
 * { box-sizing: border-box; }
@@ -11,100 +14,166 @@
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--canvas);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
   line-height: 1.75;
 }
 
-a { color: var(--link); text-underline-offset: 0.18em; }
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
 
-.cover {
-  min-height: 440px;
-  display: flex;
-  flex-direction: column;
-  padding: 0 max(24px, calc((100vw - 900px) / 2));
-  color: white;
-  background-color: #373737;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.62)),
-    url("photos/cover.jpg");
-  background-position: center;
-  background-size: cover;
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 
 nav {
-  padding: 22px 0;
+  width: min(calc(100% - 80px), var(--page-width));
+  min-height: 70px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
 }
 
-nav a { color: white; text-decoration: none; }
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.github-link {
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+
+.github-link:hover { border-bottom-color: currentColor; }
+
+.cover {
+  width: min(calc(100% - 80px), var(--page-width));
+  min-height: 460px;
+  margin: 42px auto 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: white;
+  background-color: #4b4a45;
+  background-image:
+    linear-gradient(180deg, rgba(20, 20, 18, 0.12) 10%, rgba(20, 20, 18, 0.74) 100%),
+    url("photos/cover.jpg"),
+    linear-gradient(135deg, #68655e, #3e3d39);
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 14px 38px rgba(48, 42, 33, 0.13);
+}
 
 .cover-text {
-  width: 100%;
-  margin: auto 0 58px;
+  width: min(calc(100% - 96px), 820px);
+  margin: 0 48px;
+  padding: 70px 0 58px;
 }
 
-h1 {
-  margin: 0 0 12px;
-  font-size: clamp(3.2rem, 9vw, 6.2rem);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-}
-
-.cover-text p {
-  max-width: 680px;
-  margin: 0;
-  font-size: 1.2rem;
-  line-height: 1.45;
-}
-
-main, footer {
-  width: min(100% - 40px, 740px);
-  margin: 0 auto;
-}
-
-article { padding: 72px 0 64px; }
-
+.kicker,
 .meta {
-  margin: 0 0 52px;
-  color: var(--muted);
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.76rem;
-  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
+.kicker {
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.cover-text > p:last-child {
+  max-width: 670px;
+  margin: 0;
+  font-size: clamp(1.08rem, 2vw, 1.28rem);
+  line-height: 1.5;
+}
+
+main {
+  width: min(calc(100% - 80px), 900px);
+  margin: 44px auto 72px;
+  background: var(--paper);
+  border: 1px solid rgba(120, 110, 94, 0.16);
+  box-shadow: 0 12px 34px rgba(48, 42, 33, 0.08);
+}
+
+article {
+  width: min(calc(100% - 112px), var(--reading-width));
+  margin: 0 auto;
+  padding: 76px 0 88px;
+}
+
+.meta {
+  margin: 0 0 54px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
 h2 {
-  margin: 2.2em 0 0.55em;
-  font-size: 1.75rem;
+  margin: 2.35em 0 0.7em;
+  font-size: 1.85rem;
   line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
 article > h2:first-of-type { margin-top: 0; }
-p { margin: 0 0 1.35em; }
 
-blockquote {
-  margin: 2.25em 0;
-  padding: 0.2em 0 0.2em 1.25em;
-  border-left: 3px solid var(--link);
-  color: #4e4e4e;
-  font-size: 1.08rem;
+p { margin: 0 0 1.4em; }
+
+.intro {
+  font-size: 1.16rem;
+  line-height: 1.7;
 }
 
-figure { margin: 2.5em 0; }
+blockquote {
+  margin: 2.5em 0;
+  padding: 1.35em 1.5em;
+  border-left: 4px solid var(--accent);
+  background: #f5f1e9;
+  color: #4d4a44;
+  font-size: 1.06rem;
+}
+
+blockquote strong { color: var(--ink); }
+
+figure {
+  width: min(calc(100% + 96px), 816px);
+  margin: 2.8em 0 2.8em -48px;
+}
 
 figure img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 figcaption {
-  margin-top: 0.65em;
+  margin: 0.7em 8px 0;
   color: var(--muted);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 0.76rem;
@@ -112,23 +181,79 @@ figcaption {
 }
 
 hr {
-  margin: 4em 0;
+  width: 72px;
+  margin: 4.5em auto;
   border: 0;
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--line);
 }
 
 footer {
-  padding: 28px 0 42px;
-  border-top: 1px solid var(--line);
+  width: min(calc(100% - 80px), var(--page-width));
+  margin: 0 auto;
+  padding: 0 0 52px;
   color: var(--muted);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 0.78rem;
 }
 
-@media (max-width: 600px) {
-  body { font-size: 17px; }
-  .cover { min-height: 360px; }
-  .cover-text { margin-bottom: 38px; }
-  article { padding-top: 52px; }
+footer > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
 }
 
+footer p { margin: 0; }
+
+.footer-note { color: #88837a; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+
+  nav,
+  .cover,
+  main,
+  footer {
+    width: min(calc(100% - 36px), var(--page-width));
+  }
+
+  nav { min-height: 62px; }
+
+  .cover {
+    min-height: 380px;
+    margin-top: 18px;
+  }
+
+  .cover-text {
+    width: calc(100% - 44px);
+    margin: 0 22px;
+    padding: 54px 0 34px;
+  }
+
+  main { margin-top: 20px; margin-bottom: 48px; }
+
+  article {
+    width: calc(100% - 44px);
+    padding: 52px 0 64px;
+  }
+
+  .meta { margin-bottom: 42px; }
+
+  figure {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  footer > div {
+    display: block;
+  }
+
+  .footer-note { margin-top: 6px; }
+}
+
+@media (max-width: 420px) {
+  .site-name { font-size: 0.95rem; }
+  .github-link { font-size: 0.75rem; }
+  h1 { font-size: 3.25rem; }
+}

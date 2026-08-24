@@ -9,15 +9,20 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <header class="cover">
-      <nav>
-        <a href="https://github.com/qd39l">← Owen's GitHub</a>
+    <header class="site-header">
+      <nav aria-label="Primary navigation">
+        <a class="site-name" href="./">Stove Monitor</a>
+        <a class="github-link" href="https://github.com/qd39l">Owen's GitHub <span aria-hidden="true">↗</span></a>
       </nav>
+    </header>
+
+    <section class="cover" aria-labelledby="page-title">
       <div class="cover-text">
-        <h1>Stove Monitor</h1>
+        <p class="kicker">Personal project journal</p>
+        <h1 id="page-title">Stove Monitor</h1>
         <p>Building a small ESP32-CAM companion for the question: “Did I leave the stove on?”</p>
       </div>
-    </header>
+    </section>
 
     <main>
       <article>
@@ -25,7 +30,7 @@
 
         <h2>The idea</h2>
 
-        <p>
+        <p class="intro">
           This project started with a familiar question: did I leave the stove
           on? I am building a small camera companion that can give me a fresh
           view of the stove controls when I am away from the kitchen.
@@ -107,8 +112,10 @@
     </main>
 
     <footer>
-      <p>Built and documented by <a href="https://github.com/qd39l">Owen Deng</a>.</p>
+      <div>
+        <p>Built and documented by <a href="https://github.com/qd39l">Owen Deng</a>.</p>
+        <p class="footer-note">A small project, documented as it grows.</p>
+      </div>
     </footer>
   </body>
 </html>
-
