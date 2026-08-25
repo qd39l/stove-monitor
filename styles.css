@@ -26,18 +26,23 @@ a {
 }
 
 .site-header {
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  padding-top: 20px;
+  background: transparent;
 }
 
 nav {
   width: min(calc(100% - 80px), var(--page-width));
-  min-height: 70px;
+  min-height: 66px;
   margin: 0 auto;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 32px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 7px 22px rgba(48, 42, 33, 0.08);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 0.82rem;
 }
@@ -54,16 +59,22 @@ nav a {
 }
 
 .github-link {
-  padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f8f4ec;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.github-link:hover { border-bottom-color: currentColor; }
+.github-link:hover {
+  background: #f2ebdf;
+  border-color: #c9bfb0;
+}
 
 .cover {
   width: min(calc(100% - 80px), var(--page-width));
   min-height: 460px;
-  margin: 42px auto 0;
+  margin: 24px auto 0;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -79,9 +90,9 @@ nav a {
 }
 
 .cover-text {
-  width: min(calc(100% - 96px), 820px);
+  width: min(calc(100% - 96px), 360px);
   margin: 0 48px;
-  padding: 70px 0 58px;
+  padding: 42px 0 46px;
 }
 
 .kicker,
@@ -144,6 +155,13 @@ article > h2:first-of-type { margin-top: 0; }
 
 p { margin: 0 0 1.4em; }
 
+.future-list {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.future-list li { margin-bottom: 0.75em; }
+
 .intro {
   font-size: 1.16rem;
   line-height: 1.7;
@@ -161,8 +179,8 @@ blockquote {
 blockquote strong { color: var(--ink); }
 
 figure {
-  width: min(calc(100% + 96px), 816px);
-  margin: 2.8em 0 2.8em -48px;
+  width: min(100%, 480px);
+  margin: 2.5em auto;
 }
 
 figure img {
@@ -173,10 +191,10 @@ figure img {
 }
 
 figcaption {
-  margin: 0.7em 8px 0;
+  margin: 0.65em 4px 0;
   color: var(--muted);
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   line-height: 1.5;
 }
 
@@ -211,6 +229,8 @@ footer p { margin: 0; }
 @media (max-width: 760px) {
   body { font-size: 17px; }
 
+  .site-header { padding-top: 10px; }
+
   nav,
   .cover,
   main,
@@ -218,17 +238,20 @@ footer p { margin: 0; }
     width: min(calc(100% - 36px), var(--page-width));
   }
 
-  nav { min-height: 62px; }
+  nav {
+    min-height: 58px;
+    padding: 0 16px;
+  }
 
   .cover {
     min-height: 380px;
-    margin-top: 18px;
+    margin-top: 12px;
   }
 
   .cover-text {
-    width: calc(100% - 44px);
+    width: min(calc(100% - 44px), 320px);
     margin: 0 22px;
-    padding: 54px 0 34px;
+    padding: 38px 0 30px;
   }
 
   main { margin-top: 20px; margin-bottom: 48px; }
@@ -241,8 +264,9 @@ footer p { margin: 0; }
   .meta { margin-bottom: 42px; }
 
   figure {
-    width: 100%;
-    margin-left: 0;
+    width: min(100%, 480px);
+    margin-left: auto;
+    margin-right: auto;
   }
 
   footer > div {

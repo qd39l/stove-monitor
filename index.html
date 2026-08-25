@@ -3,9 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A personal project journal about building a small ESP32-CAM stove monitor.">
+    <meta name="description" content="Building a cheap ESP32-CAM companion for checking whether I left the stove on.">
     <meta name="theme-color" content="#222222">
-    <title>Stove Monitor — Owen's project journal</title>
+    <meta property="og:title" content="Stove Monitor">
+    <meta property="og:description" content="A cheap little ESP32-CAM for the question: Did I leave the stove on?">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://qd39l.github.io/stove-monitor/">
+    <meta property="og:image" content="https://qd39l.github.io/stove-monitor/og.png">
+    <meta property="og:image:width" content="1729">
+    <meta property="og:image:height" content="910">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Stove Monitor">
+    <meta name="twitter:description" content="A cheap little ESP32-CAM for the question: Did I leave the stove on?">
+    <meta name="twitter:image" content="https://qd39l.github.io/stove-monitor/og.png">
+    <title>Stove Monitor — Owen Deng</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -18,103 +29,148 @@
 
     <section class="cover" aria-labelledby="page-title">
       <div class="cover-text">
-        <p class="kicker">Personal project journal</p>
+        <p class="kicker"><time datetime="2026-08-24">August 24, 2026</time></p>
         <h1 id="page-title">Stove Monitor</h1>
-        <p>Building a small ESP32-CAM companion for the question: “Did I leave the stove on?”</p>
+        <p>A cheap little ESP32-CAM for the question: “Did I leave the stove on?”</p>
       </div>
     </section>
 
     <main>
       <article>
-        <p class="meta">A personal project journal · 2026 · Work in progress</p>
-
-        <h2>The idea</h2>
-
         <p class="intro">
-          This project started with a familiar question: did I leave the stove
-          on? I am building a small camera companion that can give me a fresh
-          view of the stove controls when I am away from the kitchen.
+          I've always panicked about whether I've left the kitchen stove on
+          while I go out for work or fun. A dedicated webcam feels too wasteful.
+          (I'm tied to Apple's Home camera ecosystem, so each camera is
+          expensive!) This is the cheap solution: a way to check the kitchen
+          stove while away.
         </p>
 
         <p>
-          The first version is deliberately simple. An ESP32-CAM looks at the
-          stove's existing indicator and controls. From a private Telegram chat,
-          I can ask the device to capture and send a new photo.
+          Two ESP32-CAM dev boards from eBay cost about $10 each. Free shipping.
+          Each came with this little trash camera, but it should do the job.
         </p>
 
-        <blockquote>
-          When the camera cannot be trusted, the answer should be
-          <strong>UNKNOWN</strong>—never a reassuring guess.
-        </blockquote>
-
-        <!--
-          Add an inline photo like this after copying a privacy-reviewed image
-          into photos/:
-
-          <figure>
-            <img src="photos/example.jpg" alt="Describe what the photo shows">
-            <figcaption>A short caption for the photo.</figcaption>
-          </figure>
-        -->
-
-        <h2>First hardware test</h2>
+        <figure>
+          <img src="photos/esp32-cam-board.jpg" width="1400" height="1296" alt="A small black ESP32-CAM board with its camera module attached">
+          <figcaption>One of the ESP32-CAM boards and its tiny camera.</figcaption>
+        </figure>
 
         <p>
-          On July 19, 2026, the board, memory, and OV2640 camera passed their
-          first hardware checks. Repeated JPEG captures worked, and a real frame
-          made the trip back over the bench connection. That was the first point
-          where the collection of parts started to feel like a camera.
-        </p>
-
-        <h2>A photo from across the network</h2>
-
-        <p>
-          On August 21, the prototype connected to Wi-Fi, synchronized its
-          clock, answered a private status request, and delivered a newly
-          captured image through Telegram. It now supports a small set of
-          private commands for requesting a photo, checking device health, and
-          showing help.
+          Codex was super helpful with the toolchains. Most of the code is now
+          AI-assisted. (Don't know if that's a good thing or not.)
         </p>
 
         <p>
-          A photo request always tries to capture a new frame. If capture fails,
-          the device reports the failure instead of quietly substituting an old
-          image.
-        </p>
-
-        <h2>What comes next</h2>
-
-        <p>
-          Before trying to recognize whether the indicator is on, I want to make
-          the basic system boringly reliable. That means deliberately testing
-          Wi-Fi loss, reboots, rejected requests, camera failure, stale data,
-          and recovery.
+          Testing the camera was easy: Codex took a photo from it. Next we need
+          to mount this thing to the kitchen stove.
         </p>
 
         <p>
-          After that, I will collect representative photos under different
-          lighting conditions and experiment with conservative indicator-light
-          detection. Automatic alerts will come only after the detector can
-          express uncertainty and require several consistent observations.
+          The first enclosure was modeled in Onshape. It took a couple tries to
+          get the dimensions right. Then we made a removable bracket so the
+          whole thing can hang over the stove and come off easily.
         </p>
 
-        <hr>
+        <figure>
+          <img src="photos/first-enclosure.jpg" width="1400" height="1342" loading="lazy" decoding="async" alt="A purple 3D-printed enclosure with a small camera opening">
+          <figcaption>The first enclosure, modeled in Onshape.</figcaption>
+        </figure>
 
-        <h2>This is not a safety system</h2>
+        <figure>
+          <img src="photos/bracket-prototype.jpg" width="1600" height="992" loading="lazy" decoding="async" alt="A purple 3D-printed bracket with several angled bends">
+          <figcaption>The removable bracket that hangs over the back of the stove.</figcaption>
+        </figure>
 
         <p>
-          A camera can be blocked. A network can fail. Software can be wrong.
-          Stove Monitor is an informational experiment and must not replace
-          direct inspection, approved smoke or heat alarms, or any other
-          certified safety equipment.
+          BTW, the bracket was also hard to make. Getting the dimensions and
+          angles right took a couple tries... If anyone knows a good way to
+          measure in situations like this, please let me know.
         </p>
+
+        <p>
+          The case is not the best in the world... I'm not good at 3D modeling,
+          but whatever gets the job done is good.
+        </p>
+
+        <figure>
+          <img src="photos/mounted-prototype.jpg" width="1600" height="924" loading="lazy" decoding="async" alt="The purple camera enclosure hooked over the back of a stove and aimed at its indicator light">
+          <figcaption>The enclosure and bracket mounted on the stove.</figcaption>
+        </figure>
+
+        <p>
+          Now the easy part—software. This thingy connects to our guest Wi-Fi
+          network and polls a hard-coded Telegram bot. When it sees some magic
+          words, it takes a photo and uploads it for a manual check :)
+        </p>
+
+        <figure>
+          <img src="photos/telegram-photo-request.png" width="1390" height="1132" loading="lazy" decoding="async" alt="A cropped Telegram conversation showing a photo command and the stove indicator image returned by the bot">
+          <figcaption>Sending <code>/photo</code> to the Telegram bot and getting a fresh image back.</figcaption>
+        </figure>
+
+        <p>
+          At this stage, on/off detection isn't automatic. The photo still
+          needs a manual check.
+        </p>
+
+        <p>
+          Maybe someday it'll integrate with some kind of Home Assistant. Until
+          then, checking stays manual.
+        </p>
+
+        <p>
+          Yay it works!
+        </p>
+
+        <figure>
+          <img src="photos/indicator-on.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="A low-resolution ESP32-CAM photo showing the stove's red indicator illuminated">
+          <figcaption>A photo from the ESP32-CAM with the indicator on.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="photos/indicator-off.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="A low-resolution ESP32-CAM photo showing the same stove indicator dark">
+          <figcaption>The same view with the indicator off.</figcaption>
+        </figure>
+
+        <p>
+          (BTW, the original enclosure later got ventilation holes. The board
+          actually gets pretty hot in there!)
+        </p>
+
+        <figure>
+          <img src="photos/ventilated-enclosure.jpg" width="1400" height="1388" loading="lazy" decoding="async" alt="The purple camera enclosure with many ventilation holes added to the front">
+          <figcaption>The modified enclosure with ventilation holes.</figcaption>
+        </figure>
+
+        <h2>Future improvements</h2>
+
+        <ol class="future-list">
+          <li>Try to have it run on battery. (Need to estimate its power use first.)</li>
+          <li>Magnetic attachment to the stove instead of the ugly hook?</li>
+          <li>
+            Detecting on/off should be fairly simple, maybe with downsampling
+            and a simple conv? It shouldn't take much power. Then it can
+            periodically wake up and decide whether it's been left on. If so,
+            send me a message... It would be interesting to connect it to some
+            kind of Home Assistant, but that's for another day...
+          </li>
+        </ol>
+
+        <p>
+          I used Codex to make this HTML page and help me proofread. This is
+          what it made without me asking:
+        </p>
+
+        <figure>
+          <img src="og.png" width="1729" height="910" loading="lazy" decoding="async" alt="An AI-generated Stove Monitor social image made by Codex">
+          <figcaption>The image Codex made without me asking for it.</figcaption>
+        </figure>
       </article>
     </main>
 
     <footer>
       <div>
         <p>Built and documented by <a href="https://github.com/qd39l">Owen Deng</a>.</p>
-        <p class="footer-note">A small project, documented as it grows.</p>
       </div>
     </footer>
   </body>

@@ -1,6 +1,10 @@
 .DS_Store
 Thumbs.db
 
+# Private working material and original camera files.
+draft/
+photos/IMG_*.jpeg
+
 # Private firmware and build products never belong in this journal.
 *.ino
 *.c
@@ -20,4 +24,3 @@ config.local.h
 secrets.h
 captures/
 build/
-
